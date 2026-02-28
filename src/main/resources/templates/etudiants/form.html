@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${etudiant.id == null} ? 'Ajouter' : 'Modifier'"></title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/webjars/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="container py-4">
+        <div class="card shadow-sm col-md-8 mx-auto">
+            <div class="card-header bg-primary text-white">
+                <h4 th:text="${etudiant.id == null} ? 'Nouvel Étudiant' : 'Modifier Étudiant'"></h4>
+            </div>
+            <div class="card-body">
+                <form
+                    th:action="@{${etudiant.id == null} ? '/etudiants/ajouter' : '/etudiants/modifier/' + ${etudiant.id}}"
+                    th:object="${etudiant}" method="post">
+                    <input type="hidden" th:field="*{id}">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Matricule</label>
+                            <input type="text" th:field="*{matricule}" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <input type="email" th:field="*{email}" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Nom</label>
+                            <input type="text" th:field="*{nom}" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Prénom</label>
+                            <input type="text" th:field="*{prenom}" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Téléphone</label>
+                            <input type="text" th:field="*{telephone}" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Classe</label>
+                            <select th:field="*{classe}" class="form-select">
+                                <option value="">Choisir...</option>
+                                <option th:each="c : ${classes}" th:value="${c.id}" th:text="${c.nom}"></option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary">Enregistrer</button>
+                        <a href="/etudiants" class="btn btn-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

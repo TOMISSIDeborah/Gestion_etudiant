@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Étudiants</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/webjars/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-user-graduate text-primary"></i> Liste des Étudiants</h2>
+            <a href="/etudiants/ajouter" class="btn btn-success"><i class="fas fa-plus"></i> Nouveau</a>
+        </div>
+        <div class="table-responsive bg-white p-3 rounded shadow-sm">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Matricule</th>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Classe</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="e : ${etudiants}">
+                        <td th:text="${e.matricule}"></td>
+                        <td th:text="${e.nomComplet}"></td>
+                        <td th:text="${e.email}"></td>
+                        <td th:text="${e.classe?.nom}"></td>
+                        <td>
+                            <a th:href="@{/etudiants/modifier/{id}(id=${e.id})}" class="btn btn-sm btn-warning"><i
+                                    class="fas fa-edit"></i></a>
+                            <a th:href="@{/etudiants/supprimer/{id}(id=${e.id})}" class="btn btn-sm btn-danger"
+                                onclick="return confirm('Supprimer ?')"><i class="fas fa-trash"></i></a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <a href="/dashboard" class="btn btn-secondary mt-3">Retour</a>
+    </div>
+</body>
+
+</html>

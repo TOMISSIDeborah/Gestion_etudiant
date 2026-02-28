@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tableau de Bord</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/webjars/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><i class="fas fa-university me-2"></i>Gestion Université</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><span class="nav-link text-white" sec:authentication="name">User</span></li>
+                    <li class="nav-item"><a class="nav-link" href="/logout"><i class="fas fa-sign-out-alt"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container py-4">
+        <h1 class="text-center mb-5 text-primary">Tableau de Bord</h1>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card dashboard-card shadow-sm text-center p-3">
+                    <i class="fas fa-user-graduate fa-3x text-primary mb-3"></i>
+                    <h3>Étudiants</h3>
+                    <a href="/etudiants" class="btn btn-primary mt-2">Gérer</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card dashboard-card shadow-sm text-center p-3">
+                    <i class="fas fa-chalkboard-teacher fa-3x text-success mb-3"></i>
+                    <h3>Classes</h3>
+                    <a href="/classes" class="btn btn-success mt-2">Gérer</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card dashboard-card shadow-sm text-center p-3">
+                    <i class="fas fa-sitemap fa-3x text-info mb-3"></i>
+                    <h3>Filières</h3>
+                    <a href="/filieres" class="btn btn-info mt-2">Gérer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

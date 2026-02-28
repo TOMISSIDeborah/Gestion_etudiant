@@ -1,0 +1,53 @@
+/* Main Colors */
+:root {
+    --primary-color: #0d6efd;
+    --primary-soft: rgba(13, 110, 253, 0.1);
+    --success-soft: rgba(25, 135, 84, 0.1);
+    --info-soft: rgba(13, 202, 240, 0.1);
+    --warning-soft: rgba(255, 193, 7, 0.1);
+    --danger-soft: rgba(220, 53, 69, 0.1);
+    --white-soft: rgba(255, 255, 255, 0.2);
+}
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    border-radius: 15px;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.bg-primary-soft { background-color: var(--primary-soft); }
+.bg-success-soft { background-color: var(--success-soft); }
+.bg-info-soft { background-color: var(--info-soft); }
+.bg-warning-soft { background-color: var(--warning-soft); }
+.bg-danger-soft { background-color: var(--danger-soft); }
+.bg-white-soft { background-color: var(--white-soft); }
+
+.bg-gradient-primary {
+    background: linear-gradient(45deg, #0d6efd, #00d2ff);
+}
+
+/* Forms */
+.card-header {
+    border-radius: 15px 15px 0 0 !important;
+}
